@@ -28,12 +28,12 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: "docker compose -f e2e-oidc/compose.yml up",
+      command: "docker compose -f e2e-oidc/compose.yml run --rm --service-ports mock-oidc",
       url: `${oidcIssuer}/.well-known/openid-configuration`,
       reuseExistingServer: false,
       timeout: 120_000,
       // Playwright kills webServers with SIGKILL by default, which leaves the container running.
-      // SIGTERM lets `docker compose up` stop the container on exit.
+      // SIGTERM stops the container on exit, and `run --rm` removes it afterwards.
       gracefulShutdown: { signal: "SIGTERM", timeout: 15_000 }
     },
     {
