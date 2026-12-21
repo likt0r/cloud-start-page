@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const dataDir = resolve(root, ".data/e2e");
+const dataDir = resolve(root, process.env.E2E_DATA_DIR ?? ".data/e2e");
 const serverEntry = resolve(root, ".output/server/index.mjs");
 
 rmSync(dataDir, { recursive: true, force: true });
