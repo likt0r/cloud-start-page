@@ -2,7 +2,7 @@
 import type { AdminCategory, AdminService, CompanionApp } from "~/composables/useAdminTree";
 import type { Group } from "~/composables/useAdminGroups";
 
-definePageMeta({ middleware: ["admin"], ssr: false });
+definePageMeta({ middleware: ["admin"] });
 
 const {
   query,

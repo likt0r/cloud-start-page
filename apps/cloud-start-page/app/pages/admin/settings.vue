@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SettingsUpdatePayload } from "~/composables/useAdminSettings";
 
-definePageMeta({ middleware: ["admin"], ssr: false });
+definePageMeta({ middleware: ["admin"] });
 
 const { query, updateSettings } = useAdminSettings();
 const toast = useToast();
