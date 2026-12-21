@@ -111,6 +111,7 @@ const isUploading = computed(() => logoUploading.value || logoSmallUploading.val
               ref="logoInput"
               type="file"
               accept="image/*"
+              aria-label="Logo"
               class="hidden"
               @change="
                 (e) => {
@@ -143,6 +144,7 @@ const isUploading = computed(() => logoUploading.value || logoSmallUploading.val
               ref="logoSmallInput"
               type="file"
               accept="image/*"
+              aria-label="Logo (small / mobile)"
               class="hidden"
               @change="
                 (e) => {

@@ -20,7 +20,7 @@ function platformIcon(platform: string | null) {
 </script>
 
 <template>
-  <div class="flex items-center gap-2 py-1 text-sm">
+  <div data-testid="admin-companion-app" class="flex items-center gap-2 py-1 text-sm">
     <UIcon :name="platformIcon(app.platform)" class="size-4 shrink-0 text-muted" />
     <span class="font-medium">{{ app.name }}</span>
     <a

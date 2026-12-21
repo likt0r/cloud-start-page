@@ -14,7 +14,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <UCard>
+  <UCard data-testid="admin-category">
     <template #header>
       <div class="flex items-center gap-3">
         <UIcon :name="cat.icon" class="size-5 text-primary shrink-0" />
