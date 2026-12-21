@@ -93,6 +93,85 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image for smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/cloud-start-page/Dockerfile
+          load: true
+          push: false
+          tags: cloud-start-page:smoke
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start smoke container
+        # Fixed dummy secrets (same as playwright.config.ts), not used for real auth.
+        run: |
+          docker volume create cloud-start-page-smoke-data
+          docker run -d --name cloud-start-page-smoke \
+            -p 3100:3000 \
+            -e NUXT_DEV_AUTH_BYPASS=true \
+            -e NUXT_PUBLIC_DEV_AUTH_BYPASS=true \
+            -e NUXT_ADMIN_GROUP=cloud-admins \
+            -e NUXT_OIDC_SESSION_SECRET=+12R7OIwPnlNnXXY73OYmnb+CXBsz+FcQgPz01MFheWs18Tg96+UY2oO8kIgyrQZ \
+            -e NUXT_OIDC_AUTH_SESSION_SECRET=IcbZ39zNCmjnCXJxzsEG8nIiN3ZmURddCupm/akJWm9An94SWnV9xXLCw8bph+Tb \
+            -e NUXT_OIDC_TOKEN_KEY=Qi5PPUSx62pPHsbJTYjVB6pHVyG57y2016O5SVV3YEQ= \
+            -v cloud-start-page-smoke-data:/data \
+            cloud-start-page:smoke
+
+      - name: Wait for smoke container
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/api/settings > /dev/null; then
+              echo "Container is ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Container did not become ready in time"
+          exit 1
+
+      - name: Run smoke tests against container
+        working-directory: apps/cloud-start-page
+        env:
+          E2E_BASE_URL: http://127.0.0.1:3100
+        run: npx playwright test --grep @smoke
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs cloud-start-page-smoke || true
+
+      - name: Stop smoke container
+        if: always()
+        run: |
+          docker rm -f cloud-start-page-smoke || true
+          docker volume rm cloud-start-page-smoke-data || true
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
@@ -110,9 +189,6 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
             type=raw,value=latest
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
 
       - name: Build and push
         uses: docker/build-push-action@v6
