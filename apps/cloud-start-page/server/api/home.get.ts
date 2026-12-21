@@ -1,6 +1,7 @@
 import { asc } from "drizzle-orm";
 import { db } from "../db/index";
 import { categories } from "../db/schema";
+import { filterCategoriesForGroups, getUserGroups } from "../utils/groups";
 import { getUserSession } from "../utils/oidc-session";
 
 export default defineEventHandler(async (event) => {
@@ -12,7 +13,7 @@ export default defineEventHandler(async (event) => {
     userGroups = [config.adminGroup].filter(Boolean);
   } else {
     const session = await getUserSession(event);
-    userGroups = ((session.userInfo?.groups ?? session.claims?.groups) as string[] | undefined) ?? [];
+    userGroups = getUserGroups(session);
   }
 
   const allCategories = await db.query.categories.findMany({
@@ -25,15 +26,5 @@ export default defineEventHandler(async (event) => {
     }
   });
 
-  return allCategories
-    .map((cat) => ({
-      ...cat,
-      services: cat.services
-        .filter((svc) => {
-          if (svc.accessGroups.length === 0) return true;
-          return svc.accessGroups.some((ag) => userGroups.includes(ag.keycloakGroup));
-        })
-        .map(({ accessGroups: _, ...svc }) => svc)
-    }))
-    .filter((cat) => cat.services.length > 0);
+  return filterCategoriesForGroups(allCategories, userGroups);
 });
