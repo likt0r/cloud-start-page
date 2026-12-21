@@ -10,24 +10,29 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --grep @smoke",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx server/db/migrate.ts"
   },
   "dependencies": {
     "@cloud-start-page/theme": "*",
-    "matrix-rain": "*",
     "@iconify-json/lucide": "^1.2.98",
     "@iconify-json/simple-icons": "^1.2.74",
     "@nuxt/ui": "^4.5.1",
     "@tanstack/vue-query": "^5.95.2",
     "better-sqlite3": "^12.8.0",
     "drizzle-orm": "^0.44.0",
+    "matrix-rain": "*",
     "nuxt": "^4.4.2",
     "nuxt-oidc-auth": "v1.0.0-beta.10",
     "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.15.2",
+    "@playwright/test": "^1.66.1",
     "@types/better-sqlite3": "^7.6.13",
     "drizzle-kit": "^0.31.0",
     "eslint": "^10.0.3",
@@ -35,6 +40,7 @@
     "eslint-plugin-prettier": "^5.5.5",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.2.5"
   }
 }
