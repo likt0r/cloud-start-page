@@ -79,7 +79,13 @@ function isActive(path: string) {
 
     <template #right>
       <template v-if="loggedIn">
-        <AppButton color="neutral" variant="ghost" icon="i-lucide-log-out" @click="logout()" />
+        <AppButton
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-log-out"
+          aria-label="Logout"
+          @click="logout()"
+        />
       </template>
     </template>
   </UHeader>
