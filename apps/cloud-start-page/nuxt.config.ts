@@ -25,7 +25,9 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
 
   routeRules: {
-    "/": { ssr: true }
+    "/": { ssr: true },
+    // Admin pages are client-only. (`ssr: false` in definePageMeta has no effect.)
+    "/admin/**": { ssr: false }
   },
 
   // nuxt-oidc-auth dist files import from "#imports" (a Nuxt virtual module).

@@ -23,6 +23,8 @@ function platformIcon(platform: string | null) {
 
 <template>
   <UCard
+    as="article"
+    :aria-label="service.name"
     class="flex flex-col gap-2 transition-all duration-200 hover:brightness-135"
     :ui="{ body: 'flex flex-col gap-2 h-full' }"
   >

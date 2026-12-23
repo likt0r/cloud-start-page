@@ -10,7 +10,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="flex items-start gap-3 py-3 px-1">
+  <div data-testid="admin-service" class="flex items-start gap-3 py-3 px-1">
     <img
       v-if="service.imagePath"
       :src="service.imagePath"

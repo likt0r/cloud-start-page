@@ -1,4 +1,5 @@
 import type { H3Event } from "h3";
+import { getUserGroups } from "./groups";
 import { getUserSession } from "./oidc-session";
 
 function isDevBypass(event: H3Event): boolean {
@@ -28,7 +29,7 @@ export async function assertAdmin(event: H3Event): Promise<void> {
   }
 
   // Groups come from Keycloak userInfo endpoint or as a token claim via optionalClaims: ['groups']
-  const groups = ((session.userInfo?.groups ?? session.claims?.groups) as string[] | undefined) ?? [];
+  const groups = getUserGroups(session);
 
   if (!groups.includes(adminGroup)) {
     throw createError({ statusCode: 403, message: "Forbidden" });

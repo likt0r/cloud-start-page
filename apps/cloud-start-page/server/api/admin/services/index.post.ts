@@ -42,6 +42,8 @@ export default defineEventHandler(async (event) => {
     return row;
   });
 
+  setResponseStatus(event, 201);
+
   return await db.query.services.findFirst({
     where: (s, { eq }) => eq(s.id, created.id),
     with: { accessGroups: true, companionApps: true }

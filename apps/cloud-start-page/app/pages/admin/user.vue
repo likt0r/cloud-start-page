@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ middleware: ["admin"], ssr: false });
+definePageMeta({ middleware: ["admin"] });
 
 const { data: me } = await useFetch<{
   userName?: string;

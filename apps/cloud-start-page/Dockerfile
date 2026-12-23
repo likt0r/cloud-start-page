@@ -36,7 +36,7 @@ COPY package.json package-lock.json ./
 COPY apps/cloud-start-page/package.json ./apps/cloud-start-page/
 COPY packages/matrix-rain/package.json ./packages/matrix-rain/
 COPY packages/theme/package.json ./packages/theme/
-RUN npm ci --omit=dev && npm install tsx
+RUN npm ci --omit=dev && npm install tsx@4.21.0
 
 WORKDIR /app/apps/cloud-start-page
 

@@ -12,6 +12,8 @@
     "preview": "npm run preview -w cloud-start-page",
     "lint": "npm run lint -w cloud-start-page",
     "typecheck": "npm run typecheck -w cloud-start-page",
+    "test": "npm run test -w cloud-start-page",
+    "test:e2e": "npm run test:e2e -w cloud-start-page",
     "db:generate": "npm run db:generate -w cloud-start-page",
     "db:migrate": "npm run db:migrate -w cloud-start-page",
     "keycloak:dev": "npm run dev -w mean-roboto-keycloak",
@@ -22,7 +24,7 @@
     "release": "release-it"
   },
   "devDependencies": {
-    "release-it": "^19.2.4"
+    "release-it": "19.2.4"
   },
   "version": "1.2.2"
 }

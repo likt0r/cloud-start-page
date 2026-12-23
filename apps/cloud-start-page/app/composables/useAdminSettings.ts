@@ -25,7 +25,8 @@ export function useAdminSettings() {
   }
 
   const updateSettings = useMutation({
-    mutationFn: (body: SettingsUpdatePayload) => $fetch("/api/admin/settings", { method: "PUT", body }),
+    mutationFn: (body: SettingsUpdatePayload) =>
+      $fetch<SiteSettings>("/api/admin/settings", { method: "PUT", body }),
     onSuccess: invalidate
   });
 

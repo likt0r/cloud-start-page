@@ -12,7 +12,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div>
+  <div data-testid="admin-service-group">
     <AdminServiceRow
       :service="service"
       @edit="emit('edit', $event)"
