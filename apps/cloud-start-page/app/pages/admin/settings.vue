@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { SettingsUpdatePayload } from "~/composables/useAdminSettings";
+import type { SettingsUpdatePayload, SiteSettings } from "~/composables/useAdminSettings";
 
 definePageMeta({ middleware: ["admin"] });
 
 const { query, updateSettings } = useAdminSettings();
+const { data: siteSettings } = useNuxtData<SiteSettings>("site-settings");
 const toast = useToast();
 
 const form = reactive<SettingsUpdatePayload>({
@@ -57,8 +58,8 @@ watch(logoFile, (f) => f && uploadLogo(f, "logoPath", logoUploading, logoError))
 watch(logoSmallFile, (f) => f && uploadLogo(f, "logoSmallPath", logoSmallUploading, logoSmallError));
 
 async function onSubmit() {
-  await updateSettings.mutateAsync({ ...form });
-  await refreshNuxtData("site-settings");
+  const updated = await updateSettings.mutateAsync({ ...form });
+  siteSettings.value = updated;
   toast.add({ title: "Settings saved", color: "success", icon: "i-lucide-check" });
 }
 
