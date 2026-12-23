@@ -1,27 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>nuxt/renovate-config-nuxt"
+    "github>nuxt/renovate-config-nuxt",
+    "github>likt0r/renovate-config",
+    "github>likt0r/renovate-config:npm"
   ],
-  "rangeStrategy": "pin",
-  "minimumReleaseAge": "7 days",
-  "internalChecksFilter": "strict",
-  "vulnerabilityAlerts": {
-    "enabled": true
-  },
-  "lockFileMaintenance": {
-    "enabled": true
-  },
   "packageRules": [
     {
       "matchDepTypes": ["resolutions"],
       "enabled": false
-    },
-    {
-      "matchManagers": ["npm"],
-      "rangeStrategy": "pin",
-      "minimumReleaseAge": "7 days"
     }
-  ],
-  "postUpdateOptions": ["npmDedupe"]
+  ]
 }
