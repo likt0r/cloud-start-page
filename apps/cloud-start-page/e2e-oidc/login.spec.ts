@@ -20,8 +20,6 @@ test("unauthenticated user logs in through the mock server and returns to /", as
 });
 
 test("deep link after login lands on /admin/settings", async ({ page }) => {
-  test.fixme(true, "Bug #4");
-
   await loginAs(page, "admin", ["cloud-admins"], "/admin/settings");
 
   await expect(page).toHaveURL((url) => url.pathname === "/admin/settings");
