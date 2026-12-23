@@ -153,9 +153,10 @@ test("admin sees Public and AdminTool but not Jellyfin", async ({ browser }) => 
 test("only admin sees Services and Settings in the header", async ({ browser }) => {
   await withUserPage(browser, "admin", ["cloud-admins"], async (page) => {
     const banner = page.getByRole("banner");
+    const nav = banner.getByRole("navigation").filter({ visible: true });
 
-    await expect(banner.getByRole("link", { name: "Services" }).first()).toBeVisible();
-    await expect(banner.getByRole("link", { name: "Settings" }).first()).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Services" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Settings" })).toBeVisible();
   });
 
   await withUserPage(browser, "media-user", ["media"], async (page) => {
@@ -197,12 +198,13 @@ test("unauthenticated API requests return 401", async () => {
 });
 
 test("non-admin opening /admin is redirected to /", async ({ browser }) => {
-  test.fixme(true, "Bug #3");
-
   const baseURL = test.info().project.use.baseURL ?? "http://127.0.0.1:3101";
+  const rootURL = new URL("/", baseURL).toString();
 
   await withUserPage(browser, "media-user", ["media"], async (page) => {
-    await page.goto("/admin");
-    await expect(page).toHaveURL(new URL("/", baseURL).toString());
+    for (const path of ["/admin", "/admin/settings", "/admin/user"]) {
+      await page.goto(path);
+      await expect(page).toHaveURL(rootURL);
+    }
   });
 });
