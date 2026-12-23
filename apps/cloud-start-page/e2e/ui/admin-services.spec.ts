@@ -57,7 +57,7 @@ async function selectCategory(page: Page, dialog: Locator, name: string) {
 }
 
 async function selectAccessGroup(page: Page, dialog: Locator, name: string) {
-  await dialog.getByRole("button", { name: "Show popup" }).click();
+  await dialog.getByTestId("access-groups-select").click();
   await page.getByRole("option", { name, exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(dialog.getByText(name, { exact: true })).toBeVisible();
@@ -208,7 +208,7 @@ test.describe("admin services", () => {
     await seed.createGroup({ name: "media" });
 
     await page.goto("/admin");
-    await expect(page.getByText("media", { exact: true })).toBeVisible();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toBeVisible();
     await createService(page, {
       categoryTitle: "Media",
       name: "Jellyfin",
@@ -219,7 +219,7 @@ test.describe("admin services", () => {
     await expect(page.getByRole("article", { name: "Jellyfin" })).toBeVisible();
 
     await page.goto("/admin");
-    await expect(page.getByText("media", { exact: true })).toBeVisible();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toBeVisible();
     let row = page.getByTestId("admin-service").filter({ hasText: "Jellyfin" });
     await row.getByRole("button", { name: "Edit service" }).click();
 
@@ -235,7 +235,7 @@ test.describe("admin services", () => {
 
     await seed.createGroup({ name: "cloud-admins" });
     await page.goto("/admin");
-    await expect(page.getByText("cloud-admins", { exact: true })).toBeVisible();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "cloud-admins" })).toBeVisible();
     row = page.getByTestId("admin-service").filter({ hasText: "Jellyfin" });
     await row.getByRole("button", { name: "Edit service" }).click();
 

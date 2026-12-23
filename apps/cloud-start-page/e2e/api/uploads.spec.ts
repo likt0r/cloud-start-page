@@ -76,7 +76,8 @@ test.describe("admin upload API", () => {
         const response = await request.get(path);
         const body = await response.text();
 
-        expect(response.status()).not.toBe(200);
+        expect(response.status()).toBeGreaterThanOrEqual(400);
+        expect(response.status()).toBeLessThan(500);
         expect(body).not.toContain('"name"');
         expect(body).not.toContain("SQLite format");
       });

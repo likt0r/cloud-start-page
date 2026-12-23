@@ -12,7 +12,10 @@ test.describe("admin groups", () => {
     await dialog.getByRole("button", { name: "Create", exact: true }).click();
 
     await expect(page.getByText("Group saved", { exact: true })).toBeVisible();
-    await expect(page.getByRole("main").getByText("media", { exact: true })).toBeVisible();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toBeVisible();
   });
 
   test("shows a group as an option in the service modal", async ({ page, seed }) => {
@@ -25,14 +28,14 @@ test.describe("admin groups", () => {
     });
 
     await page.goto("/admin");
-    const categoryCard = page.getByTestId("admin-category").filter({ hasText: "Jellyfin" });
+    const categoryCard = page.getByTestId("admin-category").filter({ hasText: "Media" });
     await expect(categoryCard).toBeVisible();
 
     await categoryCard.getByRole("button", { name: "Add Service" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
-    const accessGroups = dialog.getByRole("button", { name: "Show popup" });
+    const accessGroups = dialog.getByTestId("access-groups-select");
     await accessGroups.click();
     const option = page.getByRole("option", { name: "media" });
     await expect(option).toBeVisible();
@@ -44,9 +47,10 @@ test.describe("admin groups", () => {
     await seed.createGroup({ name: "media" });
 
     await page.goto("/admin");
-    await expect(page.getByRole("main").getByText("media", { exact: true })).toBeVisible();
+    const groupRow = page.getByTestId("admin-group").filter({ hasText: /^media$/ });
+    await expect(groupRow).toBeVisible();
 
-    await page.getByRole("button", { name: "Edit group" }).click();
+    await groupRow.getByRole("button", { name: "Edit group" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
@@ -54,28 +58,34 @@ test.describe("admin groups", () => {
     await dialog.getByRole("button", { name: "Save", exact: true }).click();
 
     await expect(page.getByText("Group saved", { exact: true })).toBeVisible();
-    await expect(page.getByRole("main").getByText("media-renamed", { exact: true })).toBeVisible();
-    await expect(page.getByRole("main").getByText("media", { exact: true })).toHaveCount(0);
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media-renamed" })).toBeVisible();
+    await expect(page.getByTestId("admin-group").filter({ hasText: /^media$/ })).toHaveCount(0);
+
+    await page.reload();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media-renamed" })).toBeVisible();
+    await expect(page.getByTestId("admin-group").filter({ hasText: /^media$/ })).toHaveCount(0);
   });
 
   test("deletes a group with confirmation", async ({ page, seed }) => {
     await seed.createGroup({ name: "media" });
 
     await page.goto("/admin");
-    await expect(page.getByRole("main").getByText("media", { exact: true })).toBeVisible();
+    const groupRow = page.getByTestId("admin-group").filter({ hasText: "media" });
+    await expect(groupRow).toBeVisible();
 
-    await page.getByRole("button", { name: "Delete group" }).click();
+    await groupRow.getByRole("button", { name: "Delete group" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await dialog.getByRole("button", { name: "Delete", exact: true }).click();
 
     await expect(page.getByText("Deleted", { exact: true })).toBeVisible();
-    await expect(page.getByRole("main").getByText("media", { exact: true })).toHaveCount(0);
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toHaveCount(0);
+
+    await page.reload();
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toHaveCount(0);
   });
 
   test("rejects a duplicate group name", async ({ page, seed }) => {
-    test.fixme(true, "Bug #6");
-
     await seed.createGroup({ name: "media" });
     await page.goto("/admin");
 
@@ -87,6 +97,6 @@ test.describe("admin groups", () => {
     await dialog.getByRole("button", { name: "Create", exact: true }).click();
 
     await expect(dialog.getByText(/already exists/i)).toBeVisible();
-    await expect(page.getByRole("main").getByText("media", { exact: true })).toHaveCount(1);
+    await expect(page.getByTestId("admin-group").filter({ hasText: "media" })).toHaveCount(1);
   });
 });

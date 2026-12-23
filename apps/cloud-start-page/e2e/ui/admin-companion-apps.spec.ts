@@ -11,10 +11,10 @@ test.describe("admin companion apps", () => {
     const storeUrl = "https://play.google.com/store/apps/details?id=org.jellyfin.mobile";
 
     await page.goto("/admin");
-    const categoryCard = page.getByTestId("admin-category").filter({ hasText: "Jellyfin" });
-    await expect(categoryCard).toBeVisible();
+    const serviceGroup = page.getByTestId("admin-service-group").filter({ hasText: "Jellyfin" });
+    await expect(serviceGroup).toBeVisible();
 
-    await categoryCard.getByRole("button", { name: "Add App" }).click();
+    await serviceGroup.getByRole("button", { name: "Add App" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 

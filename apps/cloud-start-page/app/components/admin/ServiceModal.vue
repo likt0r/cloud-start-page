@@ -163,7 +163,13 @@ async function onSubmit() {
         </UFormField>
 
         <UFormField label="Access Groups" name="accessGroups">
-          <USelectMenu v-model="form.accessGroups" :items="groupOptions" multiple class="w-full">
+          <USelectMenu
+            v-model="form.accessGroups"
+            :items="groupOptions"
+            multiple
+            data-testid="access-groups-select"
+            class="w-full"
+          >
             <template #default="{ modelValue }">
               <div v-if="modelValue?.length" class="flex flex-wrap gap-1 py-0.5">
                 <UBadge

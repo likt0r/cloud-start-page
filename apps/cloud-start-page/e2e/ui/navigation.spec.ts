@@ -18,9 +18,10 @@ test.describe("navigation", () => {
 
   test("user page shows the bypass user and group", async ({ page }) => {
     await page.goto("/admin/user");
+    const main = page.getByRole("main");
 
-    await expect(page.getByText("dev-admin", { exact: true })).toBeVisible();
-    await expect(page.getByText("cloud-admins", { exact: true })).toBeVisible();
+    await expect(main.getByText("dev-admin", { exact: true })).toBeVisible();
+    await expect(main.getByText("cloud-admins", { exact: true })).toBeVisible();
   });
 
   test("clicking the logo or title navigates to the start page", async ({ page }) => {

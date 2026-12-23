@@ -61,5 +61,17 @@ test.describe("admin settings", () => {
     await expect
       .poll(() => headerLogo.evaluate((element) => (element as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
+
+    await page.reload();
+    await expect(headerLogo).toHaveAttribute("src", /^\/uploads\/[^/]+\.png$/);
+    await expect
+      .poll(() => headerLogo.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+
+    await page.goto("/");
+    await expect(headerLogo).toHaveAttribute("src", /^\/uploads\/[^/]+\.png$/);
+    await expect
+      .poll(() => headerLogo.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
   });
 });

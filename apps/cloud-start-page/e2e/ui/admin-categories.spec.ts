@@ -149,8 +149,7 @@ test.describe("admin categories", () => {
     await page.goto("/admin");
     const cards = page.getByTestId("admin-category");
     await expect(cards).toHaveCount(2);
-    const cardTexts = await cards.allTextContents();
-    expect(cardTexts[0]).toContain("First Category");
-    expect(cardTexts[1]).toContain("Second Category");
+    await expect(cards.nth(0)).toContainText("First Category");
+    await expect(cards.nth(1)).toContainText("Second Category");
   });
 });
