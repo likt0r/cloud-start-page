@@ -171,17 +171,18 @@ test.describe("admin services", () => {
   });
 
   test("edits a service and moves it to another category", async ({ page, seed }) => {
-    await seed.createCategory({ title: "Media", icon: "i-lucide-film", sortOrder: 1 });
+    const media = await seed.createCategory({ title: "Media", icon: "i-lucide-film", sortOrder: 1 });
     await seed.createCategory({ title: "Utilities", icon: "i-lucide-wrench", sortOrder: 2 });
-
-    await page.goto("/admin");
-    await createService(page, {
-      categoryTitle: "Media",
+    await seed.createService({
+      categoryId: media.id,
       name: "Jellyfin",
       url: "https://jellyfin.example.com"
     });
 
+    await page.goto("/admin");
+
     const row = page.getByTestId("admin-service").filter({ hasText: "Jellyfin" });
+    await expect(row).toBeVisible();
     await row.getByRole("button", { name: "Edit service" }).click();
 
     const dialog = page.getByRole("dialog");
