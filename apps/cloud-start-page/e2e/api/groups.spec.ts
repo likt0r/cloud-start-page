@@ -71,10 +71,27 @@ test.describe("admin groups API", () => {
   });
 
   test("rejects duplicate group names with 409", async ({ request, seed }) => {
-    test.fixme(true, "Bug #6");
+    const media = await seed.createGroup({ name: "media" });
+    const other = await seed.createGroup({ name: "other" });
 
-    await seed.createGroup({ name: "media" });
-    const response = await request.post("/api/admin/groups", { data: { name: "media" } });
-    expect(response.status()).toBe(409);
+    const createResponse = await request.post("/api/admin/groups", { data: { name: "media" } });
+    expect(createResponse.status()).toBe(409);
+    expect(await createResponse.json()).toMatchObject({
+      message: expect.stringMatching(/already exists/i)
+    });
+
+    const renameConflictResponse = await request.put(`/api/admin/groups/${other.id}`, {
+      data: { name: "media" }
+    });
+    expect(renameConflictResponse.status()).toBe(409);
+    expect(await renameConflictResponse.json()).toMatchObject({
+      message: expect.stringMatching(/already exists/i)
+    });
+
+    const selfRenameResponse = await request.put(`/api/admin/groups/${media.id}`, {
+      data: { name: "media" }
+    });
+    expect(selfRenameResponse.status()).toBe(200);
+    expect(await selfRenameResponse.json()).toMatchObject({ id: media.id, name: "media" });
   });
 });
