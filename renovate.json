@@ -7,8 +7,17 @@
   ],
   "packageRules": [
     {
-      "matchDepTypes": ["resolutions"],
+      "matchDepTypes": [
+        "resolutions"
+      ],
       "enabled": false
+    },
+    {
+      "description": "Hold TypeScript on 6.x: vue-tsc (used by nuxt typecheck) does not support TypeScript 7, and Nuxt docs require typescript@6 for now. Lift once nuxt typecheck supports TS 7 (e.g. via @vue/content-mapper). See https://nuxt.com/docs/guide/concepts/typescript",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
     }
   ]
 }
