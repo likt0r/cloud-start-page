@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/likt0r/cloud-start-page/compare/v1.2.3...v1.2.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update dependency nuxt to v4.7.1 ([#27](https://github.com/likt0r/cloud-start-page/issues/27)) ([150b116](https://github.com/likt0r/cloud-start-page/commit/150b1165c67a46394cd73a48a9beb755b3bce847))
+
 ## [1.2.3](https://github.com/likt0r/cloud-start-page/compare/v1.2.2...v1.2.3) (2026-12-23)
 
 
